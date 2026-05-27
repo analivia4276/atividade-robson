@@ -1,0 +1,413 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: radial-gradient(circle at center, #1a237e 0%, #060e1d 100%);
+    color: white;
+    font-family: 'Hanken Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.topo{
+    width: 100%;
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.topo h1{
+    font-size: 50px;
+    font-weight: 800;
+    color: #bdc2ff;
+}
+
+.topo nav a{
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.main{
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px;
+}
+
+.topo-jogo{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+
+.pilhas{
+    display: flex;
+    gap: 20px;
+}
+
+.draw-pile{
+    width: 100px;
+    height: 150px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.draw-pile img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.restantes{
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.discard{
+    width: 100px;
+    height: 150px;
+    border-radius: 15px;
+    border: 2px dashed rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255,255,255,0.4);
+}
+
+.placar-central{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.jogador{
+    text-align: center;
+}
+
+.jogador p{
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.5);
+}
+
+.jogador h2{
+    font-size: 55px;
+    font-weight: bold;
+}
+
+.vs{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.rodada{
+    text-align: right;
+}
+
+.rodada p{
+    letter-spacing: 5px;
+    color: rgba(255,255,255,0.5);
+}
+
+.numero-rodada{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 10px;
+}
+
+.numero-rodada span{
+    font-size: 70px;
+    font-weight: bold;
+}
+
+.numero-rodada small{
+    font-size: 30px;
+    color: rgba(255,255,255,0.5);
+}
+
+.cartas{
+    margin-top: 80px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card{
+    width: 180px;
+    height: 280px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+    border-color: #bdc2ff;
+    box-shadow: 0 0 25px rgba(189,194,255,0.2);
+    cursor: pointer;
+}
+
+.ativo{
+    border: 2px solid #bdc2ff;
+    box-shadow: 0 0 30px rgba(189,194,255,0.3);
+}
+
+.top-card{
+    width: 100%;
+    padding-left: 20px;
+}
+
+.top-card p{
+    font-size: 25px;
+    color: rgba(255,255,255,0.6);
+}
+
+.opcao{
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.opcao img{
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card span{
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+.mao-cartas{
+    position: relative;
+    width: 320px;
+    height: 180px;
+    margin: 70px auto 30px;
+}
+
+.verso{
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: 0.3s;
+}
+
+.verso:hover{
+    transform: translateY(-10px);
+}
+
+.carta1{
+    left: 0;
+    transform: rotate(-15deg);
+}
+
+.carta2{
+    left: 50px;
+    transform: rotate(-7deg);
+}
+
+.carta3{
+    left: 100px;
+    z-index: 10;
+}
+
+.carta4{
+    left: 150px;
+    transform: rotate(7deg);
+}
+
+.carta5{
+    left: 200px;
+    transform: rotate(15deg);
+}
+
+.botao-duelo{
+    width: 420px;
+    height: 85px;
+    border-radius: 60px;
+    border: none;
+    background: #dfe3ff;
+    color: #10194b;
+    font-size: 28px;
+    font-weight: bold;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-duelo:hover{
+    transform: scale(1.05);
+}
+
+.regras{
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.box-regras{
+    width: 500px;
+    background: #111827;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.titulo-regras{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.titulo-regras button{
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.box-regras img{
+    width: 100%;
+    border-radius: 15px;
+}
+
+@media(max-width: 1000px){
+    .topo-jogo{
+        gap: 40px;
+        justify-content: center;
+    }
+    .rodada{
+        text-align: center;
+    }
+}
+
+@media(max-width: 700px){
+    .topo{
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+        gap: 15px;
+    }
+    .topo h1{
+        font-size: 40px;
+    }
+    .placar-central{
+        gap: 20px;
+    }
+    .jogador h2{
+        font-size: 40px;
+    }
+    .numero-rodada span{
+        font-size: 45px;
+    }
+    .botao-duelo{
+        width: 100%;
+        font-size: 22px;
+    }
+}
+
+.popup-resultado{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-box{
+    width: 400px;
+    background: #111827;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+.popup-box h2{
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: #dfe3ff;
+}
+
+.popup-box p{
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 30px;
+}
+
+.popup-box button{
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 15px;
+    background: #dfe3ff;
+    color: #10194b;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.popup-box button:hover{
+    transform: scale(1.03);
+}

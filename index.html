@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Battle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&family=JetBrains+Mono:wght@600&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topo">
+        <h1>Hand Battle</h1>
+        <nav>
+            <a href="#" onclick="abrirRegras()">Regras</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="topo-jogo">
+            <div class="pilhas">
+                <div class="draw-pile">
+                    <img src="./images/backcard.jpeg" alt="">
+                    <div class="restantes">
+                        42 Restantes
+                    </div>
+                </div>
+
+                <div class="discard">
+                    <span class="material-symbols-outlined">
+                        replay
+                    </span>
+
+                    <p>DESCARTAR</p>
+                </div>
+            </div>
+
+            <div class="placar-central">
+                <div class="jogador">
+                    <p>JOGADOR</p>
+                    <h2>04</h2>
+                </div>
+
+                <div class="vs">
+                    VS
+                </div>
+
+                <div class="jogador">
+                    <p>JOGADOR</p>
+                    <h2>03</h2>
+                </div>
+            </div>
+
+            <div class="rodada">
+                <p>RODADA ATUAL</p>
+                <div class="numero-rodada">
+                    <span>08</span>
+                    <small>/15</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="cartas">
+            <div class="card" onclick="jogar(pedra)">
+                <div class="top-card">
+                    <p>P</p>
+                </div>
+
+                <button value="pedra" class="pedra opcao">
+                    <img src="./images/pedra.jpeg">
+                </button>
+                <span>PEDRA</span>
+            </div>
+
+            <div class="card" onclick="jogar(papel)">
+                <div class="top-card">
+                    <p>P</p>
+                </div>
+                <button value="papel" class="papel opcao">
+                    <img src="./images/papel.jpg">
+                </button>
+                <span>PAPEL</span>
+            </div>
+
+            <div class="card" onclick="jogar(tesoura)">
+                <div class="top-card">
+                    <p>T</p>
+                </div>
+                <button value="tesoura" class="tesoura opcao">
+                    <img src="./images/tesoura.jpg">
+                </button>
+                <span>TESOURA</span>
+            </div>
+
+            <div class="card" onclick="jogar(lagarto)">
+                <div class="top-card">
+                    <p>L</p>
+                </div>
+                <button value="lagarto" class="lagarto opcao">
+                    <img src="./images/lagarto.jpg">
+                </button>
+                <span>LAGARTO</span>
+            </div>
+
+            <div class="card ativo" onclick="jogar(spock)">
+                <div class="top-card">
+                    <p>S</p>
+                </div>
+                <button value="spock" class="spock opcao">
+                    <img src="./images/spok.jpg">
+                </button>
+                <span>SPOCK</span>
+            </div>
+        </section>
+
+        <section class="mao-cartas">
+            <img src="./images/backcard.jpeg" class="verso carta1">
+            <img src="./images/backcard.jpeg" class="verso carta2">
+            <img src="./images/backcard.jpeg" class="verso carta3">
+            <img src="./images/backcard.jpeg" class="verso carta4">
+            <img src="./images/backcard.jpeg" class="verso carta5">
+        </section>
+
+        <button class="botao-duelo">
+            INICIAR DUELO
+            <span class="material-symbols-outlined">
+                auto_awesome
+            </span>
+        </button>
+    </main>
+
+    <div class="regras" id="regras">
+        <div class="box-regras">
+            <div class="titulo-regras">
+                <h2>REGRAS</h2>
+                <button onclick="fecharRegras()">
+                    ✕
+                </button>
+            </div>
+            <img src="./images/regras.jpg">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
